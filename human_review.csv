@@ -1,0 +1,35 @@
+case_id,expected_fault,ai_root_cause,review_decision,corrected_fault,review_notes
+2,Incorrect DHCP pool configuration for LAN10,Incorrect DHCP pool configuration for LAN10,Accepted,Incorrect DHCP pool configuration for LAN10,AI diagnosis accepted by human reviewer.
+3,Incorrect DHCP pool configuration for LAN20,Incorrect DHCP pool configuration for LAN20,Rejected,,python review.py
+4,Missing ip helper-address on LAN10 router interface,Missing ip helper-address on LAN10 router interface,Accepted,Missing ip helper-address on LAN10 router interface,AI diagnosis accepted by human reviewer.
+5,Default gateway missing in DHCP pool,Default gateway missing in DHCP pool,Accepted,Default gateway missing in DHCP pool,AI diagnosis accepted by human reviewer.
+6,DNS server address missing or incorrect in DHCP pool,DNS server address missing or incorrect in DHCP pool,Accepted,DNS server address missing or incorrect in DHCP pool,AI diagnosis accepted by human reviewer.
+7,DNS record missing or incorrect,DNS record missing or incorrect,Accepted,DNS record missing or incorrect,AI diagnosis accepted by human reviewer.
+8,HTTP service disabled on server,HTTP service disabled on server,Accepted,HTTP service disabled on server,AI diagnosis accepted by human reviewer.
+9,Server HTTP service is turned off,Server HTTP service is turned off,Accepted,Server HTTP service is turned off,AI diagnosis accepted by human reviewer.
+10,HTTPS service disabled or unavailable,HTTPS service disabled or unavailable,Accepted,HTTPS service disabled or unavailable,AI diagnosis accepted by human reviewer.
+11,Router LAN10 interface down or disconnected,Router LAN10 interface down or disconnected,Accepted,Router LAN10 interface down or disconnected,AI diagnosis accepted by human reviewer.
+13,Router interface requires no shutdown,Router interface requires no shutdown,Accepted,Router interface requires no shutdown,AI diagnosis accepted by human reviewer.
+
+22,Physical cable or port connectivity problem,Physical cable or port connectivity problem,Accepted,Physical cable or port connectivity problem,AI diagnosis accepted by human reviewer.
+23,Incorrect access VLAN assignment,Incorrect access VLAN assignment,Accepted,Incorrect access VLAN assignment,AI diagnosis accepted by human reviewer.
+24,VLAN missing from trunk allowed list,VLAN missing from trunk allowed list,Accepted,VLAN missing from trunk allowed list,AI diagnosis accepted by human reviewer.
+25,Layer 2 connectivity or switch port problem,Layer 2 connectivity or switch port problem,Accepted,Layer 2 connectivity or switch port problem,AI diagnosis accepted by human reviewer.
+26,ACL is blocking required traffic,ACL is blocking required traffic,Accepted,ACL is blocking required traffic,AI diagnosis accepted by human reviewer.
+27,ACL blocks TCP port 80,ACL blocks TCP port 80,Accepted,ACL blocks TCP port 80,AI diagnosis accepted by human reviewer.
+28,ACL or service configuration blocks DNS traffic,ACL or service configuration blocks DNS traffic,Accepted,ACL or service configuration blocks DNS traffic,AI diagnosis accepted by human reviewer.
+29,Server has incorrect default gateway,Server has incorrect default gateway,Accepted,Server has incorrect default gateway,AI diagnosis accepted by human reviewer.
+30,DNS A record contains incorrect server IP,DNS A record contains incorrect server IP,Accepted,DNS A record contains incorrect server IP,AI diagnosis accepted by human reviewer.
+12,Router LAN20 interface down or disconnected,Router LAN20 interface down or disconnected,Accepted,Router LAN20 interface down or disconnected,AI diagnosis accepted by human reviewer.
+14,Incorrect IP address configured on router interface,Incorrect IP address configured on router interface,Accepted,Incorrect IP address configured on router interface,AI diagnosis accepted by human reviewer.
+15,Incorrect subnet mask on router interface,Incorrect subnet mask on router interface,Accepted,Incorrect subnet mask on router interface,AI diagnosis accepted by human reviewer.
+16,Routing or router interface configuration problem between LANs,Routing or router interface configuration problem between LANs,Accepted,Routing or router interface configuration problem between LANs,AI diagnosis accepted by human reviewer.
+17,Client IP address is in the wrong subnet,Client IP address is in the wrong subnet,Accepted,Client IP address is in the wrong subnet,AI diagnosis accepted by human reviewer.
+18,Duplicate IPv4 address,Duplicate IPv4 address,Accepted,Duplicate IPv4 address,AI diagnosis accepted by human reviewer.
+19,Incorrect client subnet mask,Incorrect client subnet mask,Accepted,Incorrect client subnet mask,AI diagnosis accepted by human reviewer.
+20,Incorrect default gateway configured on client,Incorrect default gateway configured on client,Accepted,Incorrect default gateway configured on client,AI diagnosis accepted by human reviewer.
+
+1,DHCP server unreachable or DHCP relay missing,Incorrect or missing default gateway,Edited,DHCP server unreachable or DHCP relay missing,AI diagnosis was corrected by human review based on the DHCP connectivity evidence.
+
+21,Switch access port is shut down,Switch access port Fa0/2 is shut down,Edited,Switch access port is shut down,AI diagnosis was corrected by human review to match the expected network fault.
+2,Incorrect DHCP pool configuration for LAN10,Incorrect DHCP pool configuration for LAN10,Edited,switch access port is shutdown,AI diadnosis was corrected by human review to match the expected network fault

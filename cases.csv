@@ -1,0 +1,31 @@
+case_id,symptom,show_command_output,expected_fault,osi_layer,concept,severity
+1,PC receives APIPA address and cannot access the network,"ipconfig: IPv4 Address 169.254.20.39, Default Gateway 0.0.0.0",DHCP server unreachable or DHCP relay missing,Layer 7,DHCP,High
+2,PC in LAN10 cannot obtain an IP address,ipconfig: DHCP failed; APIPA is being used,Incorrect DHCP pool configuration for LAN10,Layer 7,DHCP,High
+3,PC in LAN20 cannot obtain an IP address,ipconfig: DHCP request failed,Incorrect DHCP pool configuration for LAN20,Layer 7,DHCP,High
+4,LAN10 client cannot obtain DHCP address from server in LAN20,show ip interface gigabitEthernet0/0: Helper address is not configured,Missing ip helper-address on LAN10 router interface,Layer 3,DHCP Relay,High
+5,Client receives an IP but has no default gateway,"ipconfig: IPv4 Address 192.168.10.20, Default Gateway 0.0.0.0",Default gateway missing in DHCP pool,Layer 3,Default Gateway,High
+6,Client receives incorrect DNS server address,ipconfig: DNS Server 0.0.0.0,DNS server address missing or incorrect in DHCP pool,Layer 7,DNS/DHCP,Medium
+7,PC can ping server IP but server.local does not resolve,ping server.local: Ping request could not find host server.local,DNS record missing or incorrect,Layer 7,DNS,High
+8,PC can resolve server.local but cannot open the web page,ping server.local resolves to 192.168.20.10; browser connection fails,HTTP service disabled on server,Layer 7,HTTP,High
+9,HTTP page fails after server service change,Browser: Server Reset Connection,Server HTTP service is turned off,Layer 7,HTTP,High
+10,HTTPS page cannot be opened,Browser cannot connect to https://server.local,HTTPS service disabled or unavailable,Layer 7,HTTPS,Medium
+11,LAN10 PC cannot ping its gateway,ping 192.168.10.1: Request timed out,Router LAN10 interface down or disconnected,Layer 1/2,Interface Connectivity,Critical
+12,LAN20 PC cannot ping its gateway,ping 192.168.20.1: Request timed out,Router LAN20 interface down or disconnected,Layer 1/2,Interface Connectivity,Critical
+13,Router interface is administratively down,"show ip interface brief: GigabitEthernet0/0 administratively down, protocol down",Router interface requires no shutdown,Layer 1,Router Interface,Critical
+14,Router interface has wrong LAN10 address,show ip interface brief: GigabitEthernet0/0 192.168.20.1 up up,Incorrect IP address configured on router interface,Layer 3,IPv4 Addressing,High
+15,Router interface has wrong subnet mask,show ip interface: Internet address is 192.168.10.1/16,Incorrect subnet mask on router interface,Layer 3,Subnetting,High
+16,LAN10 client cannot reach LAN20 server,ping 192.168.20.10: Request timed out; gateway ping succeeds,Routing or router interface configuration problem between LANs,Layer 3,Inter-LAN Routing,High
+17,PC has incorrect static IP network,"ipconfig: IPv4 Address 192.168.30.20, Gateway 192.168.10.1",Client IP address is in the wrong subnet,Layer 3,IPv4 Addressing,High
+18,Two PCs intermittently lose connectivity,System reports duplicate IP address; both hosts configured as 192.168.10.20,Duplicate IPv4 address,Layer 3,IPv4 Addressing,High
+19,PC cannot communicate with devices in the same LAN,"ipconfig: IPv4 Address 192.168.10.20, Subnet Mask 255.255.0.0",Incorrect client subnet mask,Layer 3,Subnetting,Medium
+20,PC cannot access remote network despite correct IP,"ipconfig: IPv4 Address 192.168.10.20, Gateway 192.168.10.254",Incorrect default gateway configured on client,Layer 3,Default Gateway,High
+21,Switch-connected PC has no network connectivity,show interfaces status: Fa0/2 disabled,Switch access port is shut down,Layer 1/2,Switch Port,Critical
+22,Switch port remains down after connecting PC,"show interfaces fa0/2: FastEthernet0/2 is down, line protocol is down",Physical cable or port connectivity problem,Layer 1,Physical Connectivity,High
+23,PC is placed in the wrong VLAN and cannot reach gateway,show vlan brief: Fa0/2 assigned to VLAN 20 instead of VLAN 10,Incorrect access VLAN assignment,Layer 2,VLAN,High
+24,Devices in the same intended VLAN cannot communicate across switches,show interfaces trunk: required VLAN is not allowed on trunk,VLAN missing from trunk allowed list,Layer 2,VLAN Trunking,High
+25,Switch learns no MAC address for connected PC,show mac address-table: no dynamic entry on expected access port,Layer 2 connectivity or switch port problem,Layer 2,MAC Addressing,Medium
+26,PC can reach gateway but selected remote traffic is blocked,ping remote host: Request timed out; routing interfaces are up,ACL is blocking required traffic,Layer 3/4,ACL,High
+27,Web access is blocked while ping works,ping server succeeds; HTTP request fails after ACL configuration,ACL blocks TCP port 80,Layer 4,ACL/HTTP,High
+28,DNS queries fail while direct IP connectivity works,ping 192.168.20.10 succeeds; ping server.local fails,ACL or service configuration blocks DNS traffic,Layer 4/7,DNS/ACL,High
+29,Server cannot be reached although router and switch links are up,"Server ipconfig: IPv4 192.168.20.10, Gateway 192.168.10.1",Server has incorrect default gateway,Layer 3,Default Gateway,High
+30,Server is reachable by IP but hostname points to a different address,DNS lookup server.local returns 192.168.20.11 while server uses 192.168.20.10,DNS A record contains incorrect server IP,Layer 7,DNS,High

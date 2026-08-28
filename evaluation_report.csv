@@ -1,0 +1,8 @@
+Metric,Value
+Total AI Diagnoses,30
+Correct Diagnoses,28
+Incorrect Diagnoses,2
+Accuracy (%),93.33
+Human Accepted,27
+Human Edited,3
+Human Rejected,1
